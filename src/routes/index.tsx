@@ -101,29 +101,15 @@ function HomeSection() {
 function AboutSection() {
   return (
     <section id="about" className="px-4 py-24 md:px-6">
-      <div className="container mx-auto max-w-5xl">
-        <div className="grid items-center gap-12 md:grid-cols-2">
-          <div className="order-2 md:order-1">
-            <h2 className="mb-6 text-3xl font-bold tracking-tight md:text-4xl">
-              About <span className="text-primary">Me</span>
-            </h2>
-            <div className="space-y-4 text-muted-foreground">
-              <p>
-                Hi, I'm Kiran Praveen, a Unity game developer passionate about creating engaging gameplay experiences and exploring unique game mechanics.
-              </p>
-              <p>
-                I enjoy building game prototypes, experimenting with new ideas, and learning new ways to bring games to life using Unity.
-              </p>
-              <p>
-                I also have a growing foundation in C# and am continuously working on improving my game development skills.
-              </p>
-            </div>
-          </div>
-          <div className="order-1 flex justify-center md:order-2">
-            <div className="flex h-64 w-64 items-center justify-center rounded-2xl bg-gradient-to-br from-primary/20 to-accent-cyan/20 md:h-80 md:w-80">
-              <Gamepad2 className="h-24 w-24 text-muted-foreground/50 md:h-32 md:w-32" />
-            </div>
-          </div>
+      <div className="container mx-auto max-w-3xl text-center">
+        <h2 className="mb-6 text-3xl font-bold tracking-tight md:text-4xl">
+          About <span className="text-primary">Me</span>
+        </h2>
+        <div className="space-y-4 text-muted-foreground">
+          <p>
+            Hi, I'm Kiran Praveen, a Unity game developer passionate about creating engaging gameplay experiences and exploring unique game mechanics.I enjoy building game prototypes, experimenting with new ideas, and learning new ways to bring games to life using Unity.I also have a growing foundation in C# and am continuously working on improving my game development skills.
+          </p>
+          
         </div>
       </div>
     </section>
@@ -137,25 +123,21 @@ function ProjectsSection() {
       description:
         "An endless wave survival shooter. The core gameplay revolves around managing an unstable weapon that constantly drains power, requiring you to eliminate enemies and retrieve their dropped energy cells to avoid certain death.",
       tags: ["Unity", "C#"],
+      link: "https://hermit7.itch.io/planet-of-the-dead",
+      image: "/PODimage.png", 
+      video: "/PODvid.mp4",
     },
     {
-      title: "Project Two",
+      title: "I DRIVE",
       description:
-        "Short placeholder description for your second project. Add what you learned or built.",
-      tags: ["Godot", "GDScript"],
+        "I DRIVE is a minimalist 3D arcade car game built around arcade physics and high-speed stunts. Launch off steep ramps, balance your car in mid-air, and stick clean landings across an open stunt course. ",
+      tags: ["Unity", "C#"],
+      link: "https://hermit7.itch.io/i-drive",
+      image: "/DRIVEimg.jpg",
+      video: "/DRIVEvid.mp4",
+
     },
-    {
-      title: "Project Three",
-      description:
-        "Short placeholder description for your third project. Keep it brief and easy to scan.",
-      tags: ["Game Design", "Prototype"],
-    },
-    {
-      title: "Project Four",
-      description:
-        "Short placeholder description for another project. Swap in your own work later.",
-      tags: ["Unreal", "Blueprints"],
-    },
+    
   ];
 
   return (
@@ -174,10 +156,28 @@ function ProjectsSection() {
           {projects.map((project) => (
             <Card
               key={project.title}
-              className="border-border/60 bg-card transition-colors hover:border-primary/50"
+              className="group overflow-hidden border-border/60 bg-card transition-colors hover:border-primary/50"
             >
-              <div className="flex aspect-video items-center justify-center bg-gradient-to-br from-primary/10 to-accent-cyan/10">
-                <Gamepad2 className="h-12 w-12 text-muted-foreground/40" />
+              <div className="relative flex aspect-video items-center justify-center bg-gradient-to-br from-primary/10 to-accent-cyan/10">
+                {project.video && (
+                  <video
+                    src={project.video}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                  />
+                )}
+                {project.image ? (
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="absolute inset-0 z-10 h-full w-full object-cover transition-opacity duration-500 group-hover:opacity-0"
+                  />
+                ) : (
+                  <Gamepad2 className="relative z-10 h-12 w-12 text-muted-foreground/40 transition-opacity duration-500 group-hover:opacity-0" />
+                )}
               </div>
               <CardHeader>
                 <CardTitle>{project.title}</CardTitle>
@@ -194,10 +194,17 @@ function ProjectsSection() {
               </CardContent>
               <CardFooter>
                 <Button
+                  asChild
                   variant="ghost"
                   className="w-full text-accent-cyan hover:bg-accent-cyan/10 hover:text-accent-cyan"
                 >
-                  View Project
+                  <a 
+                    href={project.link} 
+                    target={project.link !== "#" ? "_blank" : "_self"} 
+                    rel="noopener noreferrer"
+                  >
+                    View Project
+                  </a>
                 </Button>
               </CardFooter>
             </Card>
@@ -267,7 +274,7 @@ function ContactSection() {
           
           <Button asChild variant="outline" size="lg">
             <a
-              href="https://linkedin.com/in/yourusername"
+              href="https://www.linkedin.com/in/kiran-praveen-578572248/"
               target="_blank"
               rel="noopener noreferrer"
               className="gap-2"
